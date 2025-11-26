@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Script Hub Chuyên Nghiệp</title>
+    <!-- Tải Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tùy chỉnh Font và Nền */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Nền Dark Blue/Grey mềm mại */
+            transition: background-color 0.3s;
+        }
+        
+        /* Màu nhấn chính: Cyan/Teal (tạo sự chuyên nghiệp) */
+        .accent-color { color: #2dd4bf; } /* teal-400 */
+        .bg-accent { background-color: #2dd4bf; }
+        .hover-accent:hover { background-color: #0d9488; } /* teal-600 */
+        .focus-ring-accent:focus-within { box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.5); } 
+        
+        /* Đảm bảo thanh điều hướng luôn dính trên cùng */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background-color: rgba(17, 24, 39, 0.9); /* Nền mờ + tối */
+        }
+
+        /* Container tổng thể */
+        .content-wrapper {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem;
+        }
+
+        /* Thêm các styles tùy chỉnh cho khu vực script */
+        .script-container {
+            position: relative; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Chuyển động nhanh hơn, mượt hơn */
+            border: 1px solid #1f2937; /* Viền nhẹ */
+        }
+        
+        /* Hiệu ứng Di chuột và Bóng đổ cho Script Box */
+        .script-container:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 15px -3px rgba(45, 212, 191, 0.2), 0 4px 6px -2px rgba(45, 212, 191, 0.1); 
+            border-color: #374151;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background-color: #059669; /* green-600 */
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 0.5rem; /* Bo tròn mạnh hơn */
+            padding: 0.5rem 1rem;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            top: -3.5rem; 
+            right: 0rem;
+            white-space: nowrap; 
+            transform: translateY(10px);
+        }
+        
+        .tooltip-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Code Area */
+        .codeToClipboard {
+            line-height: 1.6;
+            min-height: 12rem;
+            font-size: 0.875rem; /* text-sm */
+            background-color: #0f172a; /* Nền code màu xanh đậm hơn */
+            border-color: #1f2937;
+        }
+        
+        /* CSS cho liên kết Active */
+        .nav-active {
+            background-color: #2dd4bf !important; 
+            color: #111827 !important; 
+            font-weight: 700 !important;
+            border-radius: 0.75rem; /* Bo tròn nhiều hơn */
+            box-shadow: 0 4px 6px -1px rgba(45, 212, 191, 0.4);
+            transform: scale(1.0);
+        }
+        
+        .nav-link, .mobile-nav-link {
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.75rem;
+        }
+
+        /* Tùy chỉnh nút copy giống nút màu vàng trong ảnh */
+        .copy-btn-yellow {
+            background-color: #f59e0b; /* Màu vàng cam (amber-500) */
+            padding: 0.75rem; /* Kích thước tương đương với ảnh */
+            border-radius: 9999px; /* Tạo hình tròn hoàn hảo */
+            transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+        }
+        .copy-btn-yellow:hover {
+            background-color: #d97706; /* Màu vàng đậm hơn khi hover */
+            transform: scale(1.05); /* Hiệu ứng phình to nhẹ */
+        }
+        .copy-btn-yellow svg {
+            color: #1f2937; /* gray-800, màu icon tối để nổi bật trên nền vàng */
+            width: 20px;
+            height: 20px;
+        }
+
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen">
+
+    <!-- Thanh Điều Hướng (Navigation Bar) --><nav class="sticky-nav shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo/Tiêu đề --><div class="flex-shrink-0">
+                    <span class="text-2xl font-black accent-color tracking-wider">⚡ Script Pro Hub</span>
+                </div>
+                
+                <!-- Các liên kết chính (Desktop) --><div class="flex hidden md:flex">
+                    <div class="flex items-baseline space-x-2">
+                        
+                        <!-- Script Blox Fruits --><a onclick="loadSection('blox')" data-section="blox" class="nav-link cursor-pointer px-3 py-2 text-sm font-semibold nav-inactive hover:bg-gray-700 hover:text-white transition duration-200 ease-in-out">
+                            ⭐ Blox Fruits
+                        </a>
+
+                        <!-- Script Kaitun BF --><a onclick="loadSection('kaitun')" data-section="kaitun" class="nav-link cursor-pointer px-3 py-2 text-sm font-semibold nav-inactive hover:bg-gray-700 hover:text-white transition duration-200 ease-in-out">
+                            🔥 Kaitun BF
+                        </a>
+
+                        <!-- Script Orther For BF --><a onclick="loadSection('orther')" data-section="orther" class="nav-link cursor-pointer px-3 py-2 text-sm font-semibold nav-inactive hover:bg-gray-700 hover:text-white transition duration-200 ease-in-out">
+                            ⚙️ Script Khác
+                        </a>
+                        
+                        <!-- Script 99 Night --><a onclick="loadSection('night99')" data-section="night99" class="nav-link cursor-pointer px-3 py-2 text-sm font-semibold nav-inactive hover:bg-gray-700 hover:text-white transition duration-200 ease-in-out">
+                            🌙 99 Night
+                        </a>
+
+                        <!-- Script Plant --><a onclick="loadSection('plant')" data-section="plant" class="nav-link cursor-pointer px-3 py-2 text-sm font-semibold nav-inactive hover:bg-gray-700 hover:text-white transition duration-200 ease-in-out">
+                            🌿 Script Plant
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Khu vực tiện ích bên phải & Mobile Menu Toggle --><div class="flex items-center space-x-3">
+                    <button class="p-2 rounded-full text-gray-400 hover-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-teal-400 transition duration-150">
+                        <!-- Icon chuông từ Lucide Icons --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </button>
+                    <!-- Icon Menu (Mobile Menu Toggle) --><button class="md:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 transition duration-150" onclick="toggleMobileMenu()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu di động (Ẩn/Hiện bằng JS) --><div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a onclick="loadSection('blox'); toggleMobileMenu(true);" data-section="blox" class="mobile-nav-link block px-3 py-2 text-base font-medium nav-active text-black bg-teal-400">⭐ Script Blox Fruits</a>
+                <a onclick="loadSection('kaitun'); toggleMobileMenu(true);" data-section="kaitun" class="mobile-nav-link block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">🔥 Script Kaitun BF</a>
+                <a onclick="loadSection('orther'); toggleMobileMenu(true);" data-section="orther" class="mobile-nav-link block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">⚙️ Script Khác Cho BF</a>
+                <a onclick="loadSection('night99'); toggleMobileMenu(true);" data-section="night99" class="mobile-nav-link block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">🌙 Script 99 Night</a>
+                <a onclick="loadSection('plant'); toggleMobileMenu(true);" data-section="plant" class="mobile-nav-link block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">🌿 Script Plant</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Khu vực Nội Dung Chính --><main id="content-area" class="content-wrapper">
+        <!-- Nội dung sẽ được load ở đây bằng JS --></main>
+
+    <script>
+        // --- CHỨC NĂNG SAO CHÉP (Copy to Clipboard) ---
+        function copyToClipboard(id) {
+            const textarea = document.getElementById(`content-${id}`);
+            const tooltip = document.getElementById(`tooltip-${id}`);
+
+            if (textarea) {
+                // Thao tác sao chép code
+                navigator.clipboard.writeText(textarea.value).then(() => {
+                    if (tooltip) {
+                        // Hiệu ứng Tooltip
+                        tooltip.classList.remove('opacity-0', 'translate-y-2');
+                        tooltip.classList.add('tooltip-active', 'translate-y-0'); 
+                        
+                        setTimeout(() => {
+                            tooltip.classList.remove('tooltip-active');
+                            tooltip.classList.add('opacity-0', 'translate-y-2');
+                        }, 1500);
+                    }
+                }).catch(err => {
+                    // Fallback
+                    textarea.select();
+                    textarea.setSelectionRange(0, 99999);
+                    document.execCommand('copy');
+                    console.error('Lỗi khi sao chép bằng API:', err);
+                });
+            }
+        }
+
+        // --- HÀM TẠO HTML VÀ QUẢN LÝ NỘI DUNG ---
+        
+        // Hàm tạo HTML cho Script Box (để sử dụng lại)
+        function generateScriptBox(id, title, scriptContent) {
+            return `
+                <div class="script-container bg-gray-800 p-6 rounded-2xl shadow-xl focus-ring-accent max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl font-extrabold mb-4 accent-color text-center">${title}</h2>
+                    <div class="script-header flex justify-end items-center mb-4 pb-2 border-b border-gray-700">
+                        <!-- Nút sao chép đã được chỉnh sửa để giống nút màu vàng trong ảnh --><button class="copy-btn-yellow relative focus:outline-none" onclick="copyToClipboard(${id})">
+                            <!-- Icon Clipboard đơn giản --><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            <div class="tooltip opacity-0" id="tooltip-${id}">✅ Đã Sao Chép!</div>
+                        </button>
+                    </div>
+                    <textarea 
+                        class="codeToClipboard w-full p-4 text-sm text-green-400 border rounded-xl font-mono resize-none focus:outline-none transition" 
+                        id="content-${id}" 
+                        readonly
+                    >${scriptContent}</textarea>
+                </div>
+            `;
+        }
+
+        // Bản đồ nội dung cho từng phần
+        const contentMap = {
+            'blox': `
+                <h1 class="text-4xl font-extrabold mb-10 accent-color text-center border-b border-gray-700 pb-4">⭐ Script Blox Fruits Main</h1>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    ${generateScriptBox(2,  'Ngọc Bổng', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/NgocBong/refs/heads/main/NgocBongVn"))()')}
+                    ${generateScriptBox(9,  'Đạt THG V4', 'loadstring(game:HttpGet("https://github.com/LuaCrack/DatThg/raw/refs/heads/main/DatThgVnV4"))()')}
+                    ${generateScriptBox(10, 'Rubu V5', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Bubu2k/Rubutv/refs/heads/main/rubuhubv5.lua"))()')}
+                    ${generateScriptBox(11, 'Gravity', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))()')}
+                    ${generateScriptBox(12, 'w-azure', 'loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/85e904ae1ff30824c1aa007fc7324f8f.lua"))()')}
+                    ${generateScriptBox(13, 'Hiru Gui Master', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/KiddoHiru/BloxFruits/main/MasterHub.lua"))()')}
+                    ${generateScriptBox(14, 'Quatum Onyx', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()')}
+                    ${generateScriptBox(15, 'Hiru', 'loadstring(game:HttpGet("https://pastefy.app/oiSYaX3Y/raw"))()')}
+                    ${generateScriptBox(16, 'Tuấn Anh Ios', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhTuanDzai-Hub/TuanAnhIOS/refs/heads/main/TuanAnhIOS-Main.Lua"))()')}
+                    ${generateScriptBox(17, 'Blue X', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()')}
+                    ${generateScriptBox(18, 'Zee', 'loadstring(game:HttpGet("https://link.trwxz.com/LS-Zee-Hub-VIP"))()')}
+                    ${generateScriptBox(19, 'Zis', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Zis/refs/heads/main/ZisRb7"))()')}
+                    ${generateScriptBox(20, 'Than', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/thantzy/thanhub/refs/heads/main/thanv1"))()')}
+                    ${generateScriptBox(21, 'Zinner', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangNguyenk8/Roblox/refs/heads/main/BF-Main.luau"))()')}
+                    ${generateScriptBox(22, 'Bap Red', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/BapRed/main/BapRedHub"))()')}
+                    ${generateScriptBox(23, 'Teddy', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Teddyseetink/Haidepzai/refs/heads/main/TeddyHub.lua"))()')}
+                    ${generateScriptBox(24, 'Xeter V1', 'loadstring(game:HttpGet("https://pastefy.app/JpbiIRHs/raw"))()')}
+                    ${generateScriptBox(25, 'Xeter V2', 'loadstring(game:HttpGet("https://pastefy.app/Jlhy53pQ/raw"))()')}
+                    ${generateScriptBox(26, 'Xeter V3', 'loadstring(game:HttpGet("https://pastefy.app/6BTg3rK5/raw"))()')}
+                    ${generateScriptBox(27, 'Xeter V4', 'loadstring(game:HttpGet("https://pastefy.app/56kAhgCx/raw"))()')}
+                    ${generateScriptBox(31, 'Volcano New', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/wpisstestfprg/Volcano/refs/heads/main/VolcanoNewUpdated.luau"))()')}
+                </div>
+            `,
+            'kaitun': `
+                <h1 class="text-4xl font-extrabold mb-10 text-red-400 text-center border-b border-gray-700 pb-4">🔥 Script Kaitun</h1>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    ${generateScriptBox(3,  'TDT Kaitun', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/TRANDUYTHINH/scriptdt/refs/heads/main/7bc2bab10110ef77%20(1).lua"))()')}
+                    ${generateScriptBox(28, 'Crystal', 'loadstring(game:HttpGet("https://pastefy.app/QwEfrlOb/raw"))()')}
+                    ${generateScriptBox(29, 'Arya', 'loadstring(game:HttpGet("https://pastefy.app/60qOZgnA/raw"))()')}
+                </div>
+            `,
+            'orther': `
+                <h1 class="text-4xl font-extrabold mb-10 text-indigo-400 text-center border-b border-gray-700 pb-4">⚙️ Script Khác Cho BF</h1>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    ${generateScriptBox(4,  'Fly By Hoi', 'loadstring(game:HttpGet("https://pastefy.app/QVilBXCT/raw"))()')}
+                    ${generateScriptBox(30, 'Turbolite Fix Lag', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/TurboLite/Script/main/FixLag.lua"))()')}
+                </div>
+            `,
+            'night99': `
+                <h1 class="text-4xl font-extrabold mb-10 text-pink-400 text-center border-b border-gray-700 pb-4">🌙 Script 99 Night</h1>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    ${generateScriptBox(6,  'Void Ware', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua", true))()')}
+                    ${generateScriptBox(32, 'Fox Name', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua"))()')}
+                    ${generateScriptBox(33, 'Than', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/thantzy/thanhub/refs/heads/main/thanv1"))()')}
+                    ${generateScriptBox(34, 'Speed (key)', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua", true))()')}
+                    ${generateScriptBox(35, 'HX4', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua", true))()')}
+                </div>
+            `,
+            'plant': `
+                <h1 class="text-4xl font-extrabold mb-10 text-green-400 text-center border-b border-gray-700 pb-4">🌿 Script Plant</h1>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    ${generateScriptBox(7,  'Speed (key)', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua", true))()')}
+                    ${generateScriptBox(36, 'Limin', 'loadstring(game:HttpGet("http://luminon.top/loader.lua"))()')}
+                    ${generateScriptBox(37, 'Bluex', 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()')}
+                </div>
+            `
+        };
+
+        // Hàm chính để tải nội dung và cập nhật thanh điều hướng
+        function loadSection(sectionName) {
+            const contentArea = document.getElementById('content-area');
+            const desktopLinks = document.querySelectorAll('.nav-link');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            
+            // 1. Tải nội dung
+            contentArea.innerHTML = contentMap[sectionName] || `<div class="text-center p-10"><h1 class="text-3xl text-red-500">Nội dung không tồn tại.</h1><p class="text-gray-400">Vui lòng chọn mục khác.</p></div>`;
+
+            // 2. Cập nhật style Active cho Desktop Links
+            desktopLinks.forEach(link => {
+                link.classList.remove('nav-active', 'bg-teal-400', 'text-gray-900');
+                link.classList.add('nav-inactive', 'text-gray-200');
+                
+                if (link.getAttribute('data-section') === sectionName) {
+                    link.classList.remove('nav-inactive', 'text-gray-200', 'hover:bg-gray-700', 'hover:text-white');
+                    link.classList.add('nav-active', 'bg-teal-400', 'text-gray-900');
+                }
+            });
+
+            // 3. Cập nhật style Active cho Mobile Links
+            mobileLinks.forEach(link => {
+                link.classList.remove('nav-active', 'text-black', 'bg-teal-400');
+                link.classList.add('nav-inactive', 'text-gray-300', 'hover:bg-gray-700', 'hover:text-white');
+                
+                if (link.getAttribute('data-section') === sectionName) {
+                    link.classList.remove('nav-inactive', 'text-gray-300', 'hover:bg-gray-700', 'hover:text-white');
+                    link.classList.add('nav-active', 'text-black', 'bg-teal-400');
+                }
+            });
+        }
+        
+        // Hàm bật/tắt menu di động
+        function toggleMobileMenu(hide = false) {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) {
+                if (hide) {
+                    menu.classList.add('hidden');
+                } else {
+                    menu.classList.toggle('hidden');
+                }
+            }
+        }
+
+        // Tải nội dung Script Blox Fruits mặc định khi trang được tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tải mặc định Blox Fruits
+            loadSection('blox');
+            
+            // Đảm bảo hàm toggleMobileMenu có thể được gọi
+            window.toggleMobileMenu = toggleMobileMenu; 
+            window.loadSection = loadSection;
+        });
+
+    </script>
+
+</body>
+</html>
